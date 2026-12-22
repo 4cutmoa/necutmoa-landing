@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>네컷모아 공용 앨범 초대</title>
+  <meta property="og:site_name" content="네컷모아">
+  <meta property="og:title" content="네컷모아 공용 앨범 초대">
+  <meta property="og:description" content="친구가 함께 쓰는 앨범에 초대했어요. 눌러서 참여해 보세요.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           gap: 8px; padding: 24px; box-sizing: border-box; text-align: center; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <p id="msg">초대 페이지로 이동하고 있어요…</p>
+  <p><a href="https://apps.apple.com/kr/app/id6784552358">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.four.cutmoa">Google Play</a></p>
+  <script>
+    // 앱이 공유하는 초대 링크(https://4cutmoa.cloud/invite/?code=<토큰>)를 서버의 초대 페이지로 넘겨요.
+    // 앱이 설치돼 있으면 Universal Link / App Link로 앱이 바로 열려 이 페이지는 보이지 않아요.
+    // 토큰 형식(22자)만 통과시켜 이 페이지가 다른 주소로 보내는 데 쓰이지 않게 해요.
+    var code = new URLSearchParams(location.search).get('code') || '';
+    if (/^[A-Za-z0-9_-]{22}$/.test(code)) {
+      location.replace('https://api.4cutmoa.cloud/invite/' + code);
+    } else {
+      document.getElementById('msg').textContent = '초대 링크가 올바르지 않아요. 친구에게 링크를 다시 받아 주세요.';
+    }
+  </script>
+</body>
+</html>

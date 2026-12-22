@@ -1,0 +1,3 @@
+# .well-known은 점으로 시작해 Jekyll이 기본으로 빼요. 앱 연결 파일(초대 링크)을 내보내려고 포함해요.
+include:
+  - .well-known
